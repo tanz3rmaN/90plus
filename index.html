@@ -26,7 +26,7 @@ html{background:var(--bg);-webkit-text-size-adjust:100%;padding-top:env(safe-are
 --cd:"Barlow Condensed",Barlow,system-ui,sans-serif}
 :root{--hf:var(--home);--on:#fff;--grn:var(--home);--pi:#fff;--pl:#ffd101;--ln:#ffffff73;--ah:#5ce69b;--ab:#45dc8a;--ad:#86a896;--aa:#b3c5ff;--ae:#9db5ff}
 /* risk modu yalnizca sahanin rengini degistirir */
-:root[data-risk="2"]{--deep:#ecd68c;--mw:repeating-linear-gradient(90deg,#ffffff38 0 12.5%,#fff0 12.5% 25%);--pi:#2b2205;--pl:#0b6b3a;--ln:#fffffff2;--ah:#0b5a32;--ab:#0b6b3a;--ad:#a08f52;--aa:#1f3fa6;--ae:#2347b8}
+:root[data-risk="2"]{--deep:light-dark(#e2d294,#c8b56c);--mw:repeating-linear-gradient(90deg,#ffffff1f 0 12.5%,#fff0 12.5% 25%);--pi:#2b2205;--pl:#0b5a32;--ln:#ffffffd9;--ah:#084626;--ab:#0b5a32;--ad:#7f7245;--aa:#1b3690;--ae:#2347b8}
 :root[data-risk="3"]{--deep:#7d1730}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -254,7 +254,7 @@ const cell=(a,b,r)=>`<div${r==null?'':r?' class="ok"':' class="no"'}><dt>${a}</d
 // kesinleşen skor; tahmin sonuçları maçın ertesi günü bitene kadar gösterilir
 const fin=m=>{if(dk(Date.now()-864e5)>dk(m.t))return null;const L=m.lv&&m.lv.ft?m.lv:info(m);return L.ft&&Array.isArray(L.s)?L.s:null};
 // --- risk modlari: [ad, alt, ust (dahil degil), aciklama, renk, ibre, baslik]
-const RK={1:['Çok olası',65,101,'%65–100','Olması beklenen senaryolar','#0b5a32','','Çok olası senaryolar'],2:['Muhtemel',35,65,'%35–65','İki yana da gidebilecek senaryolar','#ecd68c','','Muhtemel senaryolar'],3:['İmkansız',1,35,'%1–35','Zor ama tutarsa sürpriz olacak senaryolar','#7d1730','','İmkansız görünen senaryolar']};
+const RK={1:['Çok olası',65,101,'%65–100','Olması beklenen senaryolar','#0b5a32','','Çok olası senaryolar'],2:['Muhtemel',35,65,'%35–65','İki yana da gidebilecek senaryolar','#c8b56c','','Muhtemel senaryolar'],3:['İmkansız',1,35,'%1–35','Zor ama tutarsa sürpriz olacak senaryolar','#7d1730','','İmkansız görünen senaryolar']};
 // skor tablosu mac sonucu olasiliklarina esitlenir, butun senaryolar ayni tablodan okunur
 function all(m,s,R){const z=s||[0,0],P=R?R.p:m.p,A=po(R?R.x:m.xh),B=po(R?R.y:m.xa),w=(i,j)=>i>j?0:i<j?2:1,T=[0,0,0],G=[],C=[],h=m.h,a=m.a;
 A.forEach((u,i)=>B.forEach((v,j)=>{const c=[i+z[0],j+z[1],u*v];T[w(c[0],c[1])]+=c[2];G.push(c)}));for(const c of G)c[2]*=P[w(c[0],c[1])]/(T[w(c[0],c[1])]||1);
@@ -278,7 +278,7 @@ function scen(C){const[,lo,hi]=RK[st.rk],F={},O=[];for(const c of C){const v=Mat
 function top1(m){const A=avgs();return scen(base(m).C).filter(c=>c.f&&c.k!=='s'&&c.k!=='12').map(c=>({...c,z:c.p-A[c.k]})).sort((a,b)=>b.z-a.z)[0]}
 const sList=(a,F)=>a.length?`<ul class="sn">${a.map(c=>`<li><span>${esc(c.t)}</span><b>${F&&c.f?`<small>${c.f(F[0],F[1])?'Tuttu':'Tutmadı'}</small>`:''}${pc(c.p)}</b></li>`).join('')}</ul>`:'<p class="nt">Bu aralıkta senaryo yok.</p>';
 const sHead=()=>`${RK[st.rk][7]} <span style="white-space:nowrap">(${RK[st.rk][3]})</span>`;
-function risk(){const k=st.rk,x=RK[k];if(k===1)root.removeAttribute('data-risk');else root.setAttribute('data-risk',k);document.querySelector('meta[name=theme-color]')?.setAttribute('content',['#0b5a32','#ecd68c','#7d1730'][k-1]);$('rb').setAttribute('aria-label',`Risk modu: ${x[0]}, ${x[3]}. Sonraki: ${RK[k%3+1][0]}`);}
+function risk(){const k=st.rk,x=RK[k];if(k===1)root.removeAttribute('data-risk');else root.setAttribute('data-risk',k);document.querySelector('meta[name=theme-color]')?.setAttribute('content',['#0b5a32',dark()?'#c8b56c':'#e2d294','#7d1730'][k-1]);$('rb').setAttribute('aria-label',`Risk modu: ${x[0]}, ${x[3]}. Sonraki: ${RK[k%3+1][0]}`);}
 function match(m,grp){const F=fin(m),hw=m.p[0]>=m.p[2],hit=f=>F?f(F[0],F[1]):null,s=MS[st.m],v=s[1](m),started=new Date(m.t)<=Date.now(),g=String(m.s).split('-'),fav=m.p[0]>m.p[2]?0:m.p[2]>m.p[0]?1:-1,early=['sl','cl','el'].includes(m.l)&&new Date(m.t)-new Date(D.updated)>8*864e5;
 const row=(n,i)=>`<div class="${fav===i?'fv':''}">${badge(n,28)}<span>${esc(n)}</span><strong>${esc(g[i])}</strong></div>`;
 return `<details class="m"><summary><div class="mr"><div class="wn"><b>${hm(m.t)}</b>${grp?'':`<span>${sd(m.t)}</span>`}${lic(m.l)}${F?`<span>Bitti<br>${int(F[0])}-${int(F[1])}</span>`:started?'<span>Başladı</span>':''}</div><div class="tw" aria-label="Tahmini skor ${esc(m.s)}">${row(m.h,0)}${row(m.a,1)}</div>${s[2]?`<span class="met">${s[2](v)}</span>`:'<span class="chv"></span>'}</div>
