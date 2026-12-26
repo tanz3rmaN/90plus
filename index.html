@@ -24,6 +24,9 @@ html{background:var(--bg);-webkit-text-size-adjust:100%;padding-top:env(safe-are
 --home:light-dark(#0b6b3a,#45d486);--draw:light-dark(#b9c3bd,#64716a);--away:light-dark(#2347b8,#86a8ff);
 --card:#ffd101;--mw:repeating-linear-gradient(90deg,#ffffff0d 0 12.5%,#fff0 12.5% 25%);--warn:light-dark(#a33a00,#ffab7a);--up:light-dark(#0b57b8,#8abaff);--mid:light-dark(#0b8f4d,#45d486);--down:light-dark(#c4121f,#ff8585);
 --cd:"Barlow Condensed",Barlow,system-ui,sans-serif}
+:root{--hf:var(--home);--on:#fff;--grn:light-dark(#0b6b3a,#45d486);--ah:#5ce69b;--ab:#45dc8a}
+:root[data-risk="2"]{--home:light-dark(#755800,#f3dd92);--hf:light-dark(#e6c75f,#f0d98a);--pitch:#f0d98a;--on:#2b2205;--ah:#f7e6a8;--ab:#f0d98a}
+:root[data-risk="3"]{--home:light-dark(#8a1530,#f4707f);--hf:light-dark(#8f1d36,#b3304a);--pitch:#8f1d36;--ah:#ffc2ca;--ab:#ff9aa8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
@@ -46,10 +49,21 @@ header .pt{position:absolute;inset:calc(-1*env(safe-area-inset-top,0px)) 0 0;hei
 .pt .ed{inset:6px;border-radius:2px}
 .pt .bx{top:19%;bottom:19%;width:64px;left:6px}.pt .gb{top:35%;bottom:35%;width:26px;left:6px}
 .pt .bx+.bx,.pt .gb+.gb{left:auto;right:6px}
-.bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px}
+.bar{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:56px}
 .bar h1{margin:0;display:grid;place-items:center}.bar h1 svg{display:block;height:34px;width:auto}
 .ic{width:44px;display:grid;place-items:center;border-radius:10px}
 .ic svg,.tabs svg,.sq svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bar .ic{justify-self:end}
+.rb{justify-self:start;display:flex;align-items:center;gap:6px;padding:0 6px 0 0;font-size:14px;font-weight:600;white-space:nowrap}
+.rb svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rb .nd{stroke:var(--ah);stroke-width:2.6}.rb u{text-decoration:none;border-bottom:2px solid var(--ah)}
+.rm{position:absolute;top:52px;left:0;width:min(310px,100%);background:var(--sf);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 32px #0007}
+.rm button{display:grid;grid-template-columns:14px 1fr auto;gap:2px 11px;align-items:center;width:100%;text-align:start;padding:10px;border-radius:10px;font-weight:600}
+.rm button[aria-checked=true]{background:var(--soft)}.rm i{width:14px;height:14px;border-radius:50%}.rm small{grid-column:2/-1;font-size:14px;font-weight:400;color:var(--mute)}.rm span+span{color:var(--mute);font-size:14px}
+.rk{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:7px 11px;border-radius:9px;background:var(--soft);font-size:15px;font-weight:500;line-height:1.25}.rk b{color:var(--home)}
+.sn{list-style:none;margin:8px 0 0;padding:0}.sn li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);line-height:1.3}.sn li:first-child{border:0}.sn b{color:var(--home);white-space:nowrap}.sn small{font-size:14px;font-weight:500;color:var(--mute);margin-inline-end:8px}
+.sh{font-size:16px;font-weight:600;margin:18px 0 0}
+:root[data-risk] .pk .big b{color:var(--home)}
 /* alt gezinme */
 .tabs{position:fixed;inset:auto 0 0;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);background:var(--sf);color:var(--mute);border-top:1px solid var(--line);padding:4px max(8px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .tabs button{display:grid;justify-items:center;gap:2px;padding:6px 2px 4px;font-size:13px;font-weight:600;position:relative;min-height:54px}
@@ -102,12 +116,12 @@ summary::-webkit-details-marker{display:none}
 .met{display:grid;justify-items:center;background:var(--soft);border-radius:10px;padding:7px 10px;font:700 21px/1 var(--cd);min-width:54px}
 .chv{width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 4px}.m[open] .chv{transform:rotate(225deg);margin-bottom:-4px}
 .pr{margin-top:12px}
-.pb{display:flex;gap:2px;height:6px}.pb i{display:block}.pb i:nth-child(1){background:var(--home);border-radius:3px 0 0 3px}.pb i:nth-child(2){background:var(--draw)}.pb i:nth-child(3){background:var(--away);border-radius:0 3px 3px 0}
+.pb{display:flex;gap:2px;height:6px}.pb i{display:block}.pb i:nth-child(1){background:var(--hf);border-radius:3px 0 0 3px}.pb i:nth-child(2){background:var(--draw)}.pb i:nth-child(3){background:var(--away);border-radius:0 3px 3px 0}
 .pl{display:flex;justify-content:space-between;font-size:14px;margin-top:5px;color:var(--mute)}
 .pl b{color:var(--home)}.pl b:last-of-type{color:var(--away)}
 .dt{padding:2px 14px 16px;border-top:1px solid var(--line)}
 .du{display:grid;grid-template-columns:52px 1fr 52px;align-items:center;font-weight:700;font-size:17px;margin-top:12px}.du span{font-weight:500;font-size:14px;color:var(--mute);text-align:center}.du b:last-of-type{text-align:end}
-.du div{grid-column:1/-1;display:flex;gap:3px;height:6px;margin-top:5px}.du i{background:var(--home);border-radius:3px}.du i+i{background:var(--away)}
+.du div{grid-column:1/-1;display:flex;gap:3px;height:6px;margin-top:5px}.du i{background:var(--hf);border-radius:3px}.du i+i{background:var(--away)}
 dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px;margin:16px 0 0}
 dl div{background:var(--soft);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:3px}dt{font-size:14px;color:var(--mute);line-height:1.2}dd{margin:0;font-weight:700;font-size:18px}
 dl .ok{background:light-dark(#d5f2e2,#07351f);color:light-dark(#0b6339,#6ff0a8)}dl .no{background:light-dark(#fbdcd7,#4a1712);color:light-dark(#a32a18,#ff9a8a)}.ok dt,.no dt{color:inherit}dd small{display:block;font-size:14px;font-weight:600}
@@ -137,8 +151,8 @@ body.lock{overflow:hidden}
 .ah .in{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;text-align:center;font-weight:600}
 .at{background:var(--mw),var(--deep);color:#fff;padding-block:8px 20px;position:relative;overflow:hidden}.at .in{position:relative}
 .at::before,.at::after{content:"";position:absolute;border:2px solid #ffffff30}.at::before{left:calc(50% - 1px);top:0;bottom:0;border-width:0 0 0 2px}.at::after{width:150px;height:150px;border-radius:50%;left:calc(50% - 75px);top:calc(50% - 88px)}.at .in{z-index:1}
-.at .vs{margin:14px 0 16px}.at .pl{color:#ffffffc4}.at .pl b{color:#5ce69b}.at .pl b:last-of-type{color:#b3c5ff}
-.at .pb i:nth-child(1){background:#45dc8a}.at .pb i:nth-child(2){background:#86a896}.at .pb i:nth-child(3){background:#9db5ff}
+.at .vs{margin:14px 0 16px}.at .pl{color:#ffffffc4}.at .pl b{color:var(--ah)}.at .pl b:last-of-type{color:#b3c5ff}
+.at .pb i:nth-child(1){background:var(--ab)}.at .pb i:nth-child(2){background:#86a896}.at .pb i:nth-child(3){background:#9db5ff}
 .at p{margin:0;text-align:center;font-size:14px;color:#ffffffc4}
 .ab{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-top:14px}
 .ab h2{font-size:18px;line-height:1.2;margin:0 0 4px}.ab>p{margin:10px 0 0}.ab>p.nt{margin-top:12px}.ab h2+p{margin-top:6px}
@@ -152,11 +166,11 @@ body.lock{overflow:hidden}
 .hm td{height:40px;text-align:center;font-weight:700;border-radius:7px;background:var(--soft)}
 .hm .h1{background:color-mix(in srgb,var(--hc) 15%,var(--soft))}.hm .h2{background:color-mix(in srgb,var(--hc) 28%,var(--soft))}
 .hm .h3{background:color-mix(in srgb,var(--hc) 82%,var(--sf));color:var(--bg)}.hm .h4{background:var(--hc);color:var(--bg)}
-.hg{--hc:var(--home)}.hr{--hc:light-dark(#b8402f,#ff9a8a)}
+.hg{--hc:var(--grn)}.hs{--hc:var(--home)}.hr{--hc:light-dark(#b8402f,#ff9a8a)}
 .hs th[scope=row]{width:30px;text-align:center}.hs td{height:42px;font-size:15px}
 .ax{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);margin-top:12px}
 .ls{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:9px}.ls li{display:grid;grid-template-columns:8px 1fr;gap:11px}.ls li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--home);margin-top:8px}
-.ob{margin-top:16px;background:var(--pitch);color:#fff}
+.ob{margin-top:16px;background:var(--pitch);color:var(--on)}
 /* canlı */
 .lv{background:var(--sf);border:1px solid var(--line);border-radius:16px;margin-block:0 14px;overflow:hidden}
 .lt{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;background:var(--deep);padding:8px 8px 8px 14px;font-size:14px;font-weight:600}
@@ -173,12 +187,12 @@ body.lock{overflow:hidden}
 .lb>.warn:first-of-type+.pb{margin-top:14px}
 .bt{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:14px}
 .wb{display:grid;place-items:center;text-align:center;min-height:46px;background:var(--soft);border-radius:12px;width:100%;padding:6px 10px;font-size:15px;font-weight:600;line-height:1.2;color:inherit;text-decoration:none}.wb:disabled{opacity:.6}
-.gl{background:var(--pitch);color:#fff}
+.gl{background:var(--pitch);color:var(--on)}
 .ed{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px 8px;margin-bottom:10px}
 .ed span{overflow-wrap:anywhere}.ed output{min-width:30px;text-align:center;font-weight:700;font-size:18px}
 .ed button{background:var(--soft);border-radius:10px;width:44px;font-weight:700;font-size:20px}
 .lb summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;margin-top:6px}
-.empty{padding:36px 16px;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:16px}.empty p{margin-top:0}.empty button{background:var(--pitch);color:#fff;border-radius:12px;padding:0 18px;font-weight:600}
+.empty{padding:36px 16px;text-align:center;background:var(--sf);border:1px solid var(--line);border-radius:16px}.empty p{margin-top:0}.empty button{background:var(--pitch);color:var(--on);border-radius:12px;padding:0 18px;font-weight:600}
 .sk{height:112px;border-radius:16px;background:var(--sf);border:1px solid var(--line);margin-bottom:10px}
 footer{color:var(--mute);font-size:14px;padding-block:20px calc(96px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -187,9 +201,9 @@ footer{color:var(--mute);font-size:14px;padding-block:20px calc(96px + env(safe-
 <body>
 <div class="pt" aria-hidden="true"><div><i class="ed"></i><i class="bx"></i><i class="bx"></i><i class="gb"></i><i class="gb"></i><i class="hf"></i><i class="rg"></i></div></div>
 <header><div class="pt" aria-hidden="true"><div><i class="ed"></i><i class="bx"></i><i class="bx"></i><i class="gb"></i><i class="gb"></i><i class="hf"></i><i class="rg"></i></div></div><div class="g"><div class="in"><div class="bar">
-<span></span>
+<button class="rb" id="rb" aria-haspopup="true" aria-expanded="false" aria-controls="rm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8.500 8.500 0 1 1 16 0"/><path class="nd" id="rn" d=""/></svg><u id="rl"></u></button>
 <h1 aria-label="Doksan+"><svg viewBox="0 0 204 100" aria-hidden="true"><g fill="none" stroke="#ffffff"><g stroke-width="15"><circle cx="36" cy="37" r="25"></circle><path d="M61 37c0 26-9 42-29 53"></path><rect x="87.5" y="12" width="54" height="77" rx="16"></rect></g><g stroke-width="4"><path d="M94 50.5h11M124 50.5h11"></path><circle cx="114.5" cy="50.5" r="9.5"></circle></g><path d="M178 27.5v46M155 50.5h46" stroke="#ffd101" stroke-width="15"></path></g></svg></h1>
-<button class="ic" id="tb" aria-label="Karanlık veya aydınlık görünüme geç"><svg viewBox="0 0 24 24"><path id="ti" d=""/></svg></button></div>
+<button class="ic" id="tb" aria-label="Karanlık veya aydınlık görünüme geç"><svg viewBox="0 0 24 24"><path id="ti" d=""/></svg></button><div class="rm" id="rm" role="radiogroup" aria-label="Risk modu" hidden></div></div>
 <div class="tabs" role="tablist"><button role="tab" id="v-m" data-v="m"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><span>Maçlar</span></button><button role="tab" id="v-l" data-v="l"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.500"/><path d="M7 7a7 7 0 0 0 0 10M17 7a7 7 0 0 1 0 10M4 4a11.500 11.500 0 0 0 0 16M20 4a11.500 11.500 0 0 1 0 16"/></svg><span>Canlı</span><em hidden></em></button><button role="tab" id="v-t" data-v="t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6z"/></svg><span>Takımlar</span></button><button role="tab" id="v-s" data-v="s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1M9 6h11M4 12h1M9 12h11M4 18h1M9 18h11"/></svg><span>Puan durumu</span></button></div></div></div></header>
 <section class="hero g" id="hero" hidden></section>
 <main class="g"><div class="in">
@@ -224,7 +238,7 @@ const TS={pts:['Puan',t=>t.pts,int,1],x:['xG (maç başı)',t=>t.x,two,1],xa:['Y
 const TH={auto:1,light:1,dark:1};
 const mem={get(){try{return JSON.parse(localStorage.getItem('mac'))||{}}catch{return{}}},set(o){try{localStorage.setItem('mac',JSON.stringify(o))}catch{}}};
 const st=Object.assign({v:'m',l:'all',m:'t',t:'pts',rm:0,rt:0,th:'auto',fut:true},mem.get());
-if(!LG[st.l])st.l='all';if(!'mtsl'.includes(st.v))st.v='m';if(!MS[st.m])st.m='t';if(!TS[st.t])st.t='pts';if(!TH[st.th])st.th='auto';
+if(!LG[st.l])st.l='all';if(!'mtsl'.includes(st.v))st.v='m';if(!MS[st.m])st.m='t';if(!TS[st.t])st.t='pts';if(!TH[st.th])st.th='auto';if(![1,2,3].includes(st.rk))st.rk=1;
 let D=null,q='',qo=false,smp=null,busy='',msg={};
 const root=document.documentElement,sys=root.getAttribute('data-theme'),mq=matchMedia('(prefers-color-scheme: dark)');
 const dark=()=>{const t=root.getAttribute('data-theme');return t?t==='dark':mq.matches};
@@ -240,19 +254,48 @@ const duel=(n,a,b,f)=>`<div class="du"><b>${f(a)}</b><span>${n}</span><b>${f(b)}
 const cell=(a,b,r)=>`<div${r==null?'':r?' class="ok"':' class="no"'}><dt>${a}</dt><dd>${b}${r==null?'':`<small>${r?'Tuttu':'Tutmadı'}</small>`}</dd></div>`;
 // kesinleşen skor; tahmin sonuçları maçın ertesi günü bitene kadar gösterilir
 const fin=m=>{if(dk(Date.now()-864e5)>dk(m.t))return null;const L=m.lv&&m.lv.ft?m.lv:info(m);return L.ft&&Array.isArray(L.s)?L.s:null};
+// --- risk modlari: [ad, alt, ust (dahil degil), aciklama, renk, ibre, baslik]
+const RK={1:['Çok olası',65,101,'%65–100','Olması beklenen senaryolar','#45d486','M12 14 7 10','Çok olası senaryolar'],2:['Muhtemel',35,65,'%35–65','İki yana da gidebilecek senaryolar','#f0d98a','M12 14V7.500','Muhtemel senaryolar'],3:['İmkansız',1,35,'%1–35','Zor ama tutarsa sürpriz olacak senaryolar','#a3283f','M12 14l5-4','İmkansız görünen senaryolar']};
+// skor tablosu mac sonucu olasiliklarina esitlenir, butun senaryolar ayni tablodan okunur
+function all(m,s,R){const z=s||[0,0],P=R?R.p:m.p,A=po(R?R.x:m.xh),B=po(R?R.y:m.xa),w=(i,j)=>i>j?0:i<j?2:1,T=[0,0,0],G=[],C=[],h=m.h,a=m.a;
+A.forEach((u,i)=>B.forEach((v,j)=>{const c=[i+z[0],j+z[1],u*v];T[w(c[0],c[1])]+=c[2];G.push(c)}));for(const c of G)c[2]*=P[w(c[0],c[1])]/(T[w(c[0],c[1])]||1);
+const add=(k,t,f,fam,p)=>C.push({k,t,f,fam,p:p??G.reduce((n,c)=>n+(f(c[0],c[1])?c[2]:0),0)}),n1=v=>nf(v,1);
+add('1',h+' kazanır',(x,y)=>x>y);add('X','Maç berabere biter',(x,y)=>x===y);add('2',a+' kazanır',(x,y)=>y>x);
+add('1X',h+' yenilmez',(x,y)=>x>=y);add('X2',a+' yenilmez',(x,y)=>y>=x);add('12','Maç berabere bitmez',(x,y)=>x!==y);
+for(const l of[1.5,2.5,3.5,4.5,5.5]){const o=!R&&l===2.5?m.o:undefined;add('o'+l,n1(l)+' gol üstü',(x,y)=>x+y>l,'ov',o);add('u'+l,n1(l)+' gol altı',(x,y)=>x+y<l,'un',o===undefined?o:100-o)}
+const b=R?undefined:m.b;add('b','İki takım da gol atar',(x,y)=>x>0&&y>0,0,b);add('nb','İki takımdan en az biri gol atamaz',(x,y)=>!x||!y,0,b===undefined?b:100-b);
+for(const l of[1,2,3]){const t=l===1?' gol atar':` en az ${l} gol atar`;add('h'+l,h+t,x=>x>=l,'hg');add('a'+l,a+t,(x,y)=>y>=l,'ag')}
+for(const l of[2,3]){add('hd'+l,`${h} en az ${l} farkla kazanır`,(x,y)=>x-y>=l,'hd');add('ad'+l,`${a} en az ${l} farkla kazanır`,(x,y)=>y-x>=l,'ad')}
+add('h0',h+' gol yemeden kazanır',(x,y)=>x>y&&!y);add('a0',a+' gol yemeden kazanır',(x,y)=>y>x&&!x);
+for(const c of[...G].sort((p,q)=>q[2]-p[2]).slice(0,3))add('s',`Maç ${c[0]}-${c[1]} biter`,(x,y)=>x===c[0]&&y===c[1],'s',c[2]);
+if(!R)for(const[v,n,L]of[[m.c,'korner',[7.5,8.5,9.5,10.5,11.5,12.5]],[m.y,'kart',[2.5,3.5,4.5,5.5,6.5]]])if(v!=null)for(const l of L){let q=Math.exp(-v),t=q;for(let i=1;i<l;i++)t+=q*=v/i;add(n+l,`${n1(l)} ${n} üstü`,null,n+'o',100-t*100);add('-'+n+l,`${n1(l)} ${n} altı`,null,n+'u',t*100)}
+return{C,G}}
+let SC=new Map(),AV=null;
+const base=m=>{let v=SC.get(m);if(!v)SC.set(m,v=all(m));return v};
+const avgs=()=>{if(!AV){const s={};for(const m of D.matches)for(const c of base(m).C)(s[c.k]=s[c.k]||[]).push(c.p);AV=Object.fromEntries(Object.entries(s).map(([k,v])=>[k,v.reduce((a,b)=>a+b,0)/v.length]))}return AV};
+// ayni turden (1,5 / 2,5 / 3,5 gol gibi) tek satir: ilk modda en iddiali, digerlerinde en olasi olan
+function scen(C){const[,lo,hi]=RK[st.rk],F={},O=[];for(const c of C){const v=Math.round(c.p);if(v<lo||v>=hi||c.p>=99.5)continue;if(!c.fam||c.fam==='s'){O.push(c);continue}const e=F[c.fam];if(!e||(st.rk===1?c.p<e.p:c.p>e.p))F[c.fam]=c}return O.concat(Object.values(F)).sort((a,b)=>b.p-a.p)}
+// one cikan: bu macta genel ortalamaya gore en belirgin senaryo
+function top1(m){const A=avgs();return scen(base(m).C).filter(c=>c.f&&c.k!=='s'&&c.k!=='12').map(c=>({...c,z:c.p-A[c.k]})).sort((a,b)=>b.z-a.z)[0]}
+const sList=(a,F)=>a.length?`<ul class="sn">${a.map(c=>`<li><span>${esc(c.t)}</span><b>${F&&c.f?`<small>${c.f(F[0],F[1])?'Tuttu':'Tutmadı'}</small>`:''}${pc(c.p)}</b></li>`).join('')}</ul>`:'<p class="nt">Bu aralıkta senaryo yok.</p>';
+const sHead=()=>`${RK[st.rk][7]} <span style="white-space:nowrap">(${RK[st.rk][3]})</span>`;
+function risk(){const k=st.rk,x=RK[k];if(k===1)root.removeAttribute('data-risk');else root.setAttribute('data-risk',k);$('rl').textContent=x[0];$('rn').setAttribute('d',x[6]);$('rb').setAttribute('aria-label',`Risk modu: ${x[0]}, ${x[3]}`);
+$('rm').innerHTML=Object.entries(RK).map(([i,v])=>`<button role="radio" data-rk="${i}" aria-checked="${+i===k}"><i style="background:${v[5]}"></i><span>${v[0]}</span><span>${v[3]}</span><small>${v[4]}</small></button>`).join('')}
+const menu=o=>{$('rm').hidden=!o;$('rb').setAttribute('aria-expanded',o)};
 function match(m,grp){const F=fin(m),hw=m.p[0]>=m.p[2],hit=f=>F?f(F[0],F[1]):null,s=MS[st.m],v=s[1](m),started=new Date(m.t)<=Date.now(),g=String(m.s).split('-'),fav=m.p[0]>m.p[2]?0:m.p[2]>m.p[0]?1:-1,early=['sl','cl','el'].includes(m.l)&&new Date(m.t)-new Date(D.updated)>8*864e5;
 const row=(n,i)=>`<div class="${fav===i?'fv':''}">${badge(n,28)}<span>${esc(n)}</span><strong>${esc(g[i])}</strong></div>`;
 return `<details class="m"><summary><div class="mr"><div class="wn"><b>${hm(m.t)}</b>${grp?'':`<span>${sd(m.t)}</span>`}${lic(m.l)}${F?`<span>Bitti<br>${int(F[0])}-${int(F[1])}</span>`:started?'<span>Başladı</span>':''}</div><div class="tw" aria-label="Tahmini skor ${esc(m.s)}">${row(m.h,0)}${row(m.a,1)}</div>${s[2]?`<span class="met">${s[2](v)}</span>`:'<span class="chv"></span>'}</div>
-<div class="pr"><div class="pb" aria-hidden="true">${m.p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(m.p[0])}</b><span>Beraberlik ${pc(m.p[1])}</span><b>${pc(m.p[2])}</b></div></div></summary>
+<div class="pr"><div class="pb" aria-hidden="true">${m.p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(m.p[0])}</b><span>Beraberlik ${pc(m.p[1])}</span><b>${pc(m.p[2])}</b></div>${(c=>c?`<div class="rk"><span>${esc(c.t)}</span><b>${pc(c.p)}</b></div>`:'')(top1(m))}</div></summary>
 <div class="dt">${duel('Gol beklentisi (xG)',m.xh,m.xa,two)}${m.c==null?'':duel('Korner',m.ch,m.ca,one)}
 <dl>${F?cell(esc(hw?m.h:m.a)+' kazanır',pc(hw?m.p[0]:m.p[2]),hit((x,y)=>hw?x>y:y>x))+cell('Skor tahmini',esc(m.s),hit((x,y)=>m.s===x+'-'+y)):''}${cell('2,5 gol üstü',pc(m.o),hit((x,y)=>x+y>2))}${cell('İki takım da atar',pc(m.b),hit((x,y)=>x>0&&y>0))}${m.c==null?'':cell('Toplam korner',one(m.c))}${m.y==null?'':cell('Kart',one(m.y))}${m.f==null?'':cell('Faul',int(m.f))}${m.w==null?'':cell('Taç',int(m.w))}</dl>
+<h3 class="sh">${sHead()}</h3>${sList(scen(base(m).C),F)}
 <button class="wb ob" data-an="${esc(key(m))}">Maç analizini aç</button>
 <p class="nt">${LG[m.l]||esc(m.l)} · Tahmin güveni ${esc(m.g).toLocaleLowerCase('tr')}${early?' · Erken görünüm':''}${m.m?' · Yalnızca istatistik modeli':' · Model ve dış olasılık'}${m.c==null?' · Korner, kart, faul ve taç verisi yok':m.f==null?' · Faul ve taç verisi yok':m.w==null?' · Taç verisi yok':''}</p></div></details>`}
 function matches(a){if(st.m!=='t')return`<div class="box">${a.map(m=>match(m)).join('')}</div>`;let o='',p='';for(const m of a){const k=dk(m.t);if(k!==p){o+=(p?'</div>':'')+`<h2 class="dy">${dl(m.t)}</h2><div class="box">`;p=k}o+=match(m,1)}return o+'</div>'}
 function team(t,i,mx){const s=TS[st.t],v=s[1](t);
 return `<div class="t"><div class="th"><span>${i+1}</span>${badge(t.n,34)}<b>${esc(t.n)}<small>${st.l==='all'?(LG[t.l]||esc(t.l))+' · ':''}xG ${two(t.x)} · yenen ${two(t.xa)}</small></b><strong>${s[2](v)}</strong></div><div class="tb"><i style="width:${Math.max(0,Math.min(100,v/mx*100))}%"></i></div>${t.k?`<p class="tg${/risk|Kırılgan/.test(t.k)?' w':''}">${esc(t.k)}</p>`:''}</div>`}
-function hero(){const e=$('hero'),z=x=>Math.max(x.p[0],x.p[2]),a=D&&st.v==='m'&&st.m==='t'&&!q.trim()?D.matches.filter(m=>(st.l==='all'||m.l===st.l)&&new Date(m.t)>Date.now()).sort((x,y)=>z(y)-z(x)).slice(0,5):[];e.hidden=!a.length;if(!a.length)return;
-e.innerHTML=`<div class="in"><h2>En güçlü tahminler</h2><div class="pk" tabindex="0" role="group" aria-label="En güçlü tahminler, yana kaydırın">${a.map(m=>`<article><p>${lic(m.l)}${day(m.t)}</p><div class="pv"><div>${badge(m.h,44)}${esc(m.h)}</div><strong aria-label="Tahmini skor ${esc(m.s)}">${esc(m.s)}</strong><div>${badge(m.a,44)}${esc(m.a)}</div></div><div class="big"><span>${esc(m.p[0]>=m.p[2]?m.h:m.a)} kazanır</span><b>${pc(z(m))}</b></div></article>`).join('')}</div></div>`}
+function hero(){const e=$('hero'),z=x=>Math.max(x.p[0],x.p[2]);let a=D&&st.v==='m'&&st.m==='t'&&!q.trim()?D.matches.filter(m=>(st.l==='all'||m.l===st.l)&&new Date(m.t)>Date.now()):[];if(st.rk===1)a.sort((x,y)=>z(y)-z(x));const S=new Map(st.rk===1?[]:a.map(m=>[m,top1(m)]));if(st.rk>1)a=a.filter(m=>S.get(m)).sort((x,y)=>S.get(y).z-S.get(x).z);a=a.slice(0,5);e.hidden=!a.length;if(!a.length)return;
+e.innerHTML=`<div class="in"><h2>${st.rk===1?'En güçlü tahminler':RK[st.rk][7]}</h2><div class="pk" tabindex="0" role="group" aria-label="Öne çıkanlar, yana kaydırın">${a.map(m=>{const c=S.get(m),g=c?base(m).G.filter(x=>c.f(x[0],x[1])).sort((x,y)=>y[2]-x[2])[0]:0,sc=c?g[0]+'-'+g[1]:m.s;return`<article><p>${lic(m.l)}${day(m.t)}</p><div class="pv"><div>${badge(m.h,44)}${esc(m.h)}</div><strong aria-label="${c?'Bu senaryoda en olası skor':'Tahmini skor'} ${esc(sc)}">${esc(sc)}</strong><div>${badge(m.a,44)}${esc(m.a)}</div></div><div class="big"><span>${c?esc(c.t):esc(m.p[0]>=m.p[2]?m.h:m.a)+' kazanır'}</span><b>${pc(c?c.p:z(m))}</b></div></article>`}).join('')}</div></div>`}
 // --- canlı: dakika planlanan başlama saatinden kestirilir, skor kullanıcıdan, web aramasından veya data.json'dan gelir
 st.lv=st.lv&&typeof st.lv==='object'?st.lv:{};
 for(const k in st.lv)if(Date.now()-st.lv[k].at>864e5)delete st.lv[k];
@@ -278,6 +321,7 @@ return `<article class="lv" data-key="${esc(k)}"><div class="lt"><span>${lic(m.l
 ${c.over?`<p class="nt">Maç bitti. Maç öncesi tahminimiz ${esc(m.s)} idi.</p>`:`${R?'':'<p class="warn">Güncel skor henüz girilmedi. Aşağıdakiler maç öncesi olasılıklardır; skoru girince maçın kalanı hesaplanır. Maç sürdüğü için yanılma payı daha yüksektir.</p>'}
 <div class="pb" aria-hidden="true">${p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(p[0])}</b><span>Beraberlik ${pc(p[1])}</span><b>${pc(p[2])}</b></div>
 ${R?`<p class="nt">Maç öncesi: ${pc(m.p[0])} · ${pc(m.p[1])} · ${pc(m.p[2])}</p><h3>Maçın kalanı için tahmin</h3><dl>${cell('En olası bitiş skoru',R.f)}${cell('Kalan gol beklentisi',two(R.x+R.y))}${cell('Sıradaki gol: '+esc(m.h),pc(R.nh))}${cell('Sıradaki gol: '+esc(m.a),pc(R.na))}${cell('Başka gol olmaz',pc(R.none))}${[['Kalan korner',left(m.c,R.lin,one)],['Kalan kart',left(m.y,R.crd,one)],['Kalan faul',left(m.f,R.lin,int)],['Kalan taç',left(m.w,R.lin,int)]].filter(x=>x[1]!=null).map(x=>cell(...x)).join('')}</dl>
+<h3>${sHead()}</h3>${sList(scen(all(m,L.s,R).C))}
 <p class="warn"><b>Yanılma payı daha yüksek.</b> Maç sürdüğü için tek bir gol, kart veya sakatlık bu tahminleri tümüyle değiştirebilir.</p>${Date.now()-L.at>6e5?`<p class="warn"><b>Skor ${int((Date.now()-L.at)/6e4)} dakikadır güncellenmedi.</b> Arada gol olduysa tahminler geçersizdir; skoru yenileyin.</p>`:''}`:''}
 <div class="bt"><button class="wb" data-an="${esc(k)}">Maç analizi</button><a class="wb gl" target="_blank" rel="noopener" href="https://www.google.com/search?hl=tr&amp;q=${encodeURIComponent(m.h+' '+m.a+' maç skoru')}">Google'da skoru aç</a>
 </div>
@@ -333,17 +377,17 @@ B.push(`<section class="ab"><h2>Skor ısı haritası</h2><p>En olası skorlar: $
 const no=[];if(!(hg&&ag))no.push('gol zamanı');if(!(hp&&ap))no.push('pas ve top kaybı');
 return `<div class="ah"><div class="in"><button class="ic" id="ac" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Maç analizi</span><span></span></div></div>
 <div class="at g"><div class="in"><p>${LG[m.l]||esc(m.l)} · ${day(m.t)}</p><div class="vs"><span class="side">${badge(m.h,60)}${esc(m.h)}</span><span class="sc" aria-label="Tahmini skor ${esc(m.s)}">${esc(m.s)}</span><span class="side">${badge(m.a,60)}${esc(m.a)}</span></div><div class="pb" aria-hidden="true">${m.p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(m.p[0])}</b><span>Beraberlik ${pc(m.p[1])}</span><b>${pc(m.p[2])}</b></div></div></div>
-<div class="g"><div class="in"><section class="ab"><h2>Maçın senaryosu</h2><ul class="ls">${S.map(s=>`<li><span>${s}</span></li>`).join('')}</ul></section>${B.join('')}<p class="nt">${no.length?`Bu maç için ${no.join(' ile ')} verisi yok. `:''}Saha üzerindeki ısı haritası ve pas ağı, konum verisi bulunmadığı için gösterilmiyor. Analiz maç öncesi verilere dayanır; sakat ve cezalılar dahil değildir.</p></div></div>`}
+<div class="g"><div class="in"><section class="ab"><h2>Maçın senaryosu</h2><ul class="ls">${S.map(s=>`<li><span>${s}</span></li>`).join('')}</ul></section><section class="ab"><h2>${sHead()}</h2>${sList(scen(base(m).C),fin(m))}${m.c==null&&m.y==null?'':'<p class="nt">Korner ve kart olasılıkları ortalamalardan yaklaşık hesaplanır.</p>'}</section>${B.join('')}<p class="nt">${no.length?`Bu maç için ${no.join(' ile ')} verisi yok. `:''}Saha üzerindeki ısı haritası ve pas ağı, konum verisi bulunmadığı için gösterilmiyor. Analiz maç öncesi verilere dayanır; sakat ve cezalılar dahil değildir.</p></div></div>`}
 let af=null;
 function openAn(k,b){const m=D.matches.find(x=>key(x)===k);if(!m)return;af=[k,b.closest('.lv')?'.lv':'.m'];$('an').innerHTML=analysis(m);$('an').hidden=false;$('an').scrollTop=0;document.body.classList.add('lock');for(const e of[document.querySelector('header'),$('hero'),document.querySelector('main')])e.inert=true;$('ac').focus()}
 function closeAn(){$('an').hidden=true;$('an').innerHTML='';document.body.classList.remove('lock');for(const e of[document.querySelector('header'),$('hero'),document.querySelector('main')])e.inert=false;if(af)[...document.querySelectorAll('[data-an]')].find(b=>b.dataset.an===af[0])?.focus({preventScroll:true})}
-addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('an').hidden)closeAn()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('rm').hidden){menu(false);$('rb').focus();return}if(e.key==='Escape'&&!$('an').hidden)closeAn()});
 function tabs(){const n=live().filter(m=>!clock(m).over).length,e=$('v-l').querySelector('em');e.hidden=!n;e.textContent=n||'';$('v-l').setAttribute('aria-label','Canlı'+(n?`, ${n} maç`:''));$('lg').hidden=!(n&&st.v==='m');$('lg').textContent=n+' canlı maçı görüntüle'}
 function zone(l,r,n){const eu=l==='cl'||l==='el';return eu?(r<=8?'z1':r<=24?'z2':'z3'):r<=4?'z1':r>n-3?'z3':''}
 function table(){const l=st.l==='all'?'sl':st.l,qq=tr(q.trim()),all=D.teams.filter(t=>t.l===l).sort((a,b)=>a.r-b.r),a=all.filter(t=>!qq||tr(t.n).includes(qq)),eu=l==='cl'||l==='el';
 $('info').textContent=`${LG[l]} puan durumu · ${day(D.updated)} itibarıyla`;
 $('list').innerHTML=!a.length?'<div class="empty"><p>Aramanızla eşleşen takım yok.</p><button data-reset="q">Aramayı temizle</button></div>':`<div class="box"><table class="st"><thead><tr><th>#</th><th>Takım</th><th><abbr title="Oynanan">O</abbr></th><th class="x"><abbr title="Galibiyet">G</abbr></th><th class="x"><abbr title="Beraberlik">B</abbr></th><th class="x"><abbr title="Mağlubiyet">M</abbr></th><th><abbr title="Averaj">Av</abbr></th><th><abbr title="Puan">P</abbr></th></tr></thead><tbody>${a.map(t=>`<tr><td><u class="${zone(l,t.r,all.length)}"></u>${int(t.r)}</td><td><span>${badge(t.n,30)}${esc(t.n)}</span></td><td>${t.o==null?'–':int(t.o)}</td><td class="x">${t.g==null?'–':int(t.g)}</td><td class="x">${t.b==null?'–':int(t.b)}</td><td class="x">${t.m==null?'–':int(t.m)}</td><td>${sg(t.gd,0)}</td><td>${int(t.pts)}</td></tr>`).join('')}</tbody></table></div><p class="key">${(eu?[['--up','Son 16 (1–8)'],['--mid','Play-off (9–24)'],['--down','Eleniyor (25–36)']]:[['--up','İlk 4'],['--down','Düşme hattı']]).map(x=>`<span><i style="background:var(${x[0]})"></i>${x[1]}</span>`).join('')}</p>`}
-function draw(){hero();mem.set(st);const M=st.v==='m',S=M?MS:TS,k=M?st.m:st.t,s=S[k],rev=M?st.rm:st.rt,desc=!!s[3]!==!!rev;
+function draw(){risk();hero();mem.set(st);const M=st.v==='m',S=M?MS:TS,k=M?st.m:st.t,s=S[k],rev=M?st.rm:st.rt,desc=!!s[3]!==!!rev;
 for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===st.v);
 tabs();const LV=st.v==='l',SL=Object.fromEntries(Object.entries(LG).slice(1)),P=st.v==='s',cl=P&&st.l==='all'?'sl':st.l;
 $('chips').innerHTML=P?opts(SL,cl,'l',x=>x,lic):opts(LG,cl,'l',x=>x,lic);
@@ -358,7 +402,7 @@ $('info').textContent=`${a.length} ${M?'maç':'takım'}${k==='t'&&M?'':' · '+s[
 const mx=Math.max(...a.map(s[1]),.01);
 $('list').innerHTML=a.length?M?matches(a):`<div class="box">${a.map((x,i)=>team(x,i,mx)).join('')}</div>`:`<div class="empty"><p>${miss?'Bu ligde bu istatistik bulunmuyor.':all?'Bu listedeki maçların hepsi başladı.':'Aramanızla eşleşen sonuç yok.'}</p><button data-reset="${!miss&&all?'fut':'all'}">${!miss&&all?'Başlamış maçları göster':'Süzgeçleri temizle'}</button></div>`}
 $('tb').onclick=()=>{const w=dark()?'light':'dark';st.th=w===(sys||(mq.matches?'dark':'light'))?'auto':w;theme();draw()};
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ac')return closeAn();if(b.dataset.an)return openAn(b.dataset.an,b);const card=b.closest('.lv');if(card&&(b.dataset.e)){const m=D.matches.find(x=>key(x)===card.dataset.key);if(m)edit(m,b);return}const{k,i,v,reset}=b.dataset;
+document.addEventListener('click',e=>{if(!e.target.closest('#rm,#rb'))menu(false);const b=e.target.closest('button');if(!b)return;if(b.id==='rb'){menu($('rm').hidden);if(!$('rm').hidden)$('rm').querySelector('[aria-checked=true]').focus({preventScroll:true});return}if(b.dataset.rk){st.rk=+b.dataset.rk;menu(false);draw();$('rb').focus({preventScroll:true});return}if(b.id==='ac')return closeAn();if(b.dataset.an)return openAn(b.dataset.an,b);const card=b.closest('.lv');if(card&&(b.dataset.e)){const m=D.matches.find(x=>key(x)===card.dataset.key);if(m)edit(m,b);return}const{k,i,v,reset}=b.dataset;
 if(v){st.v=v;draw();scrollTo(0,0)}
 else if(k){st.l=i;const x=$('chips').scrollLeft;draw();$('chips').scrollLeft=x;document.querySelector(`#chips [data-i="${i}"]`)?.focus({preventScroll:true})}
 else if(reset){if(reset==='q')q=$('q').value='';else if(reset==='fut')st.fut=false;else{st.l='all';st[st.v]=st.v==='m'?'t':'pts';qo=false;q=$('q').value=''}draw()}});
