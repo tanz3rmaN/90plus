@@ -349,7 +349,7 @@ const S=st.rk===3?V.filter(x=>x.p.indexOf(Math.max(...x.p))!==f).sort((a,b)=>b.c
 VC.set(m,v);return v}
 const ifLine=(m,F)=>m.cs?`<p class="if">${F?'Bu senaryoya göre maç öncesi oranlar:':'Bu senaryo gerçekleşirse:'}</p>`:'';
 // bahis siteleri: adiyla yalnizca Turkiye'de yasal olanlar, yurt disi siteler adsiz ortalama (ort, oran.json); oranlar senaryo anahtariyla (1, X, 2, o2.5 ...) tutulur
-const BS={nesine:'Nesine',bilyoner:'Bilyoner',misli:'Misli',oley:'Oley',tuttur:'Tuttur',ort:'Yurt dışı ort.'},odN=v=>typeof v==='number'&&v>1&&v<1000;
+const BS={nesine:'Nesine',ort:'Yurt dışı',misli:'Misli',bilyoner:'Bilyoner',oley:'Oley',tuttur:'Tuttur'},odN=v=>typeof v==='number'&&v>1&&v<1000;
 const ods=m=>{const o=(m._||m).od;return o&&typeof o==='object'?Object.keys(BS).filter(s=>o[s]&&Object.values(o[s]).some(odN)).map(s=>[BS[s],o[s]]):[]};
 const odLine=(m,k)=>{const a=m?ods(m).filter(x=>odN(x[1][k])):[];return a.length?`<em>${a.map(x=>`${x[0]} ${two(x[1][k])}`).join(' · ')}</em>`:''};
 function odBox(m){const S=ods(m);if(!S.length)return'';const o=(m._||m).od,L=base(m).C.filter(c=>S.some(x=>odN(x[1][c.k])));if(!L.length)return'';
