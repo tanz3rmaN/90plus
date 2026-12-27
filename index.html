@@ -137,6 +137,11 @@ dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px
 dl div{background:var(--soft);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;justify-content:space-between;gap:3px}dt{font-size:14px;color:var(--mute);line-height:1.2}dd{margin:0;font-weight:700;font-size:18px}
 dl .ok{background:light-dark(#d5f2e2,#07351f);color:light-dark(#0b6339,#6ff0a8)}dl .no{background:light-dark(#fbdcd7,#4a1712);color:light-dark(#a32a18,#ff9a8a)}.ok dt,.no dt{color:inherit}dd small{display:block;font-size:14px;font-weight:600}
 .nt{font-size:14px;color:var(--mute);margin:12px 0 0}
+/* bahis oranlari */
+.sn em{display:block;font-style:normal;font-size:14px;color:var(--mute)}
+.scr{overflow-x:auto;margin-top:8px}.od{width:100%;border-collapse:collapse;font-size:15px}
+.od th{font-weight:500;text-align:end;padding:7px 0 7px 10px;color:var(--mute);font-size:14px;white-space:nowrap}.od th:first-child{text-align:start;padding-left:0;white-space:normal}
+.od tbody th{color:var(--ink);font-size:15px;line-height:1.25}.od td{text-align:end;padding:7px 0 7px 10px;white-space:nowrap}.od tbody tr{border-top:1px solid var(--line)}
 /* kadro */
 .kc{display:flex;flex-wrap:wrap;gap:4px 14px;margin:9px 2px 0;font-size:14px;color:var(--mute)}.kc span{display:flex;align-items:center;gap:5px}
 .kc svg,.ks svg:not(.bd){width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
@@ -343,7 +348,13 @@ if(L.length){const V=L.map(c=>given(m,c)),f=m.p.indexOf(Math.max(...m.p));
 const S=st.rk===3?V.filter(x=>x.p.indexOf(Math.max(...x.p))!==f).sort((a,b)=>b.cs.p-a.cs.p):[];v=S[0]||V.sort((a,b)=>b.cs.z-a.cs.z)[0]}
 VC.set(m,v);return v}
 const ifLine=(m,F)=>m.cs?`<p class="if">${F?'Bu senaryoya göre maç öncesi oranlar:':'Bu senaryo gerçekleşirse:'}</p>`:'';
-const sList=(a,F,m)=>a.length?`<ul class="sn">${a.map(c=>`<li><span>${esc(c.t)}</span><b class="${yn(held(c,F,m))}">${(x=>x==null?'':`<small>${x?'Tuttu':'Tutmadı'}</small>`)(held(c,F,m))}${pc(c.p)}</b></li>`).join('')}</ul>`:'<p class="nt">Bu aralıkta senaryo yok.</p>';
+// bahis siteleri: yalnizca Turkiye'de yasal olanlar; oranlar senaryo anahtariyla (1, X, 2, o2.5 ...) tutulur
+const BS={nesine:'Nesine',bilyoner:'Bilyoner',misli:'Misli',oley:'Oley',tuttur:'Tuttur'},odN=v=>typeof v==='number'&&v>1&&v<1000;
+const ods=m=>{const o=(m._||m).od;return o&&typeof o==='object'?Object.keys(BS).filter(s=>o[s]&&Object.values(o[s]).some(odN)).map(s=>[BS[s],o[s]]):[]};
+const odLine=(m,k)=>{const a=m?ods(m).filter(x=>odN(x[1][k])):[];return a.length?`<em>${a.map(x=>`${x[0]} ${two(x[1][k])}`).join(' · ')}</em>`:''};
+function odBox(m){const S=ods(m);if(!S.length)return'';const o=(m._||m).od,L=base(m).C.filter(c=>S.some(x=>odN(x[1][c.k])));if(!L.length)return'';
+return`<div class="scr"><table class="od"><thead><tr><th scope="col">Bahis</th><th scope="col">Bizim</th>${S.map(x=>`<th scope="col">${x[0]}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr><th scope="row">${esc(c.t)}</th><td>${pc(c.p)}</td>${S.map(x=>`<td><b>${odN(x[1][c.k])?two(x[1][c.k]):'–'}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nt">Oranlar ${day(o.t)} itibarıyla görülen değerlerdir, sitede değişmiş olabilir. Bilgi amaçlıdır, bahis önerisi değildir. 18 yaşından küçükler bahis oynayamaz.</p>`}
+const sList=(a,F,m)=>a.length?`<ul class="sn">${a.map(c=>`<li><span>${esc(c.t)}${odLine(m,c.k)}</span><b class="${yn(held(c,F,m))}">${(x=>x==null?'':`<small>${x?'Tuttu':'Tutmadı'}</small>`)(held(c,F,m))}${pc(c.p)}</b></li>`).join('')}</ul>`:'<p class="nt">Bu aralıkta senaryo yok.</p>';
 const sHead=()=>`${RK[st.rk][7]} <span style="white-space:nowrap">(${RK[st.rk][3]})</span>`;
 function risk(){const k=st.rk,x=RK[k];if(k===1)root.removeAttribute('data-risk');else root.setAttribute('data-risk',k);document.querySelector('meta[name=theme-color]')?.setAttribute('content',['#0b5a32',dark()?'#c8b56c':'#e2d294','#7d1730'][k-1]);$('rb').setAttribute('aria-label',`Risk modu: ${x[0]}, ${x[3]}. Sonraki: ${RK[k%3+1][0]}`);}
 // --- gercek skor: canli, biten veya henuz bilinmeyen
@@ -358,7 +369,7 @@ return `<details class="m"><summary><div class="mr"><div class="wn"><b>${R.on?`<
 <div class="rs ${V[0]}"><span>Tahminimiz ${esc(m.s)}</span><b>${V[1]}</b></div></summary>
 <div class="dt">${s?'':`<p class="nt">${R.on?'Canlı ekranında skoru girebilir veya Google\'da açabilirsiniz.':'Biten maçların skorları gece güncellemesiyle gelir.'}</p>`}<h3 class="sh">Maç öncesi tahminimiz</h3><div class="pr">${v.cs?rkBox(v,F)+ifLine(v,F):''}<div class="pb" aria-hidden="true">${v.p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(v.p[0])}</b><span>Beraberlik ${pc(v.p[1])}</span><b>${pc(v.p[2])}</b></div></div>${norm(v)}
 ${F?`<h3 class="sh">Tahmin ve gerçek</h3>${stats(v,F)}`:''}<h3 class="sh">${sHead()}</h3>${sList(scen(base(m).C),F,m)}
-<h3 class="sh">Kadro durumu</h3><div class="kg">${squadBox(m)}</div>${was(m)}
+${(x=>x?`<h3 class="sh">Bahis oranları</h3>${x}`:'')(odBox(m))}<h3 class="sh">Kadro durumu</h3><div class="kg">${squadBox(m)}</div>${was(m)}
 <button class="wb ob" data-an="${esc(key(m))}">Maç Analizini Aç</button></div></details>`}
 function scores(a){const on=a.filter(m=>real(m).on),off=a.filter(m=>!real(m).on).sort((x,y)=>new Date(y.t)-new Date(x.t));let o=on.length?`<h2 class="dy">Şu an oynanan</h2><div class="box">${on.map(scoreRow).join('')}</div>`:'',p='';for(const m of off){const k=dk(m.t);if(k!==p){o+=(p?'</div>':'')+`<h2 class="dy">${dl(m.t)}</h2><div class="box">`;p=k}o+=scoreRow(m)}return o+(p?'</div>':'')}
 // sayi tahmini, gercek sayi tahminin %20 yakinindaysa (kartta en az 1) tuttu sayilir
@@ -373,7 +384,7 @@ return `<details class="m"><summary><div class="mr"><div class="wn"><b>${hm(m.t)
 <div class="dt">${norm(m)}${duel(m.cs?'Senaryoda beklenen gol (xG)':'Gol beklentisi (xG)',m.xh,m.xa,two)}${m.c==null?'':duel('Korner',m.ch,m.ca,one)}
 ${stats(m,F)}
 <h3 class="sh">${sHead()}</h3>${sList(scen(base(m).C),F,m)}
-<h3 class="sh">Kadro durumu</h3><div class="kg">${squadBox(m)}</div>${was(m)}
+${(x=>x?`<h3 class="sh">Bahis oranları</h3>${x}`:'')(odBox(m))}<h3 class="sh">Kadro durumu</h3><div class="kg">${squadBox(m)}</div>${was(m)}
 <button class="wb ob" data-an="${esc(key(m))}">Maç Analizini Aç</button>
 <p class="nt">${LG[m.l]||esc(m.l)} · Tahmin güveni ${esc(m.g).toLocaleLowerCase('tr')}${early?' · Erken görünüm':''}${m.m?' · Yalnızca istatistik modeli':' · Model ve dış olasılık'}${m.c==null?' · Korner, kart, faul ve taç verisi yok':m.f==null?' · Faul ve taç verisi yok':m.w==null?' · Taç verisi yok':''}</p></div></details>`}
 function matches(a){if(st.m!=='t')return`<div class="box">${a.map(m=>match(m)).join('')}</div>`;let o='',p='';for(const m of a){const k=dk(m.t);if(k!==p){o+=(p?'</div>':'')+`<h2 class="dy">${dl(m.t)}</h2><div class="box">`;p=k}o+=match(m,1)}return o+'</div>'}
@@ -463,7 +474,7 @@ B.push(`<section class="ab"><h2>Skor ısı haritası</h2><p>En olası skorlar: $
 const no=[];if(!(hg&&ag))no.push('gol zamanı');if(!(hp&&ap))no.push('pas ve top kaybı');
 return `<div class="ah"><div class="in"><button class="ic" id="ac" aria-label="Geri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span>Maç Analizi</span><button class="rb" id="ar" aria-label="${esc($('rb').getAttribute('aria-label'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.200 18.500a9 9 0 1 1 15.600 0"/><path class="nd" d="M12 15V8.500"/><circle cx="12" cy="15" r="1.700" fill="currentColor"/></svg></button></div></div>
 <div class="at g"><div class="in"><p>${LG[m.l]||esc(m.l)} · ${day(m.t)}</p><div class="vs"><span class="side">${badge(m.h,60)}${esc(m.h)}</span><span class="sc" aria-label="Tahmini skor ${esc(m.s)}">${esc(m.s)}</span><span class="side">${badge(m.a,60)}${esc(m.a)}</span></div><div class="pb" aria-hidden="true">${m.p.map(x=>`<i style="width:${+x}%"></i>`).join('')}</div><div class="pl"><b>${pc(m.p[0])}</b><span>Beraberlik ${pc(m.p[1])}</span><b>${pc(m.p[2])}</b></div>${m.cs?`<p class="if">“${esc(m.cs.t)}” (${pc(m.cs.p)}) gerçekleşirse</p>`:''}</div></div>
-<div class="g"><div class="in">${norm(m)}<section class="ab"><h2>Maçın senaryosu</h2><ul class="ls">${S.map(s=>`<li><span>${s}</span></li>`).join('')}</ul></section><section class="ab"><h2>${sHead()}</h2>${sList(scen(base(m).C),fin(m),m)}${m.c==null&&m.y==null?'':'<p class="nt">Korner ve kart olasılıkları ortalamalardan yaklaşık hesaplanır.</p>'}</section><section class="ab"><h2>Kadro durumu</h2><div class="kg">${squadBox(m)}</div>${was(m)}<p class="nt">Sakatlık ve ceza bilgileri haber kaynaklarından derlenir, dönüş tarihleri tahmindir. Şüpheli oyuncular hesaba yarım katılır.</p></section>${B.join('')}<p class="nt">${no.length?`Bu maç için ${no.join(' ile ')} verisi yok. `:''}Saha üzerindeki ısı haritası ve pas ağı, konum verisi bulunmadığı için gösterilmiyor. Analiz maç öncesi verilere dayanır; sakat ve cezalılar dahil değildir.</p></div></div>`}
+<div class="g"><div class="in">${norm(m)}<section class="ab"><h2>Maçın senaryosu</h2><ul class="ls">${S.map(s=>`<li><span>${s}</span></li>`).join('')}</ul></section><section class="ab"><h2>${sHead()}</h2>${sList(scen(base(m).C),fin(m),m)}${m.c==null&&m.y==null?'':'<p class="nt">Korner ve kart olasılıkları ortalamalardan yaklaşık hesaplanır.</p>'}</section>${(x=>x?`<section class="ab"><h2>Bahis oranları</h2>${x}</section>`:'')(odBox(m))}<section class="ab"><h2>Kadro durumu</h2><div class="kg">${squadBox(m)}</div>${was(m)}<p class="nt">Sakatlık ve ceza bilgileri haber kaynaklarından derlenir, dönüş tarihleri tahmindir. Şüpheli oyuncular hesaba yarım katılır.</p></section>${B.join('')}<p class="nt">${no.length?`Bu maç için ${no.join(' ile ')} verisi yok. `:''}Saha üzerindeki ısı haritası ve pas ağı, konum verisi bulunmadığı için gösterilmiyor. Analiz maç öncesi verilere dayanır; sakat ve cezalılar dahil değildir.</p></div></div>`}
 let af=null;
 function openAn(k,b){const m=D.matches.find(x=>key(x)===k);if(!m)return;af=[k,b.closest('.lv')?'.lv':'.m'];$('an').innerHTML=analysis(vw(m));$('an').hidden=false;$('an').scrollTop=0;document.body.classList.add('lock');for(const e of[document.querySelector('header'),$('hero'),document.querySelector('main')])e.inert=true;$('ac').focus()}
 function closeAn(){$('an').hidden=true;$('an').innerHTML='';document.body.classList.remove('lock');for(const e of[document.querySelector('header'),$('hero'),document.querySelector('main')])e.inert=false;if(af)[...document.querySelectorAll('[data-an]')].find(b=>b.dataset.an===af[0])?.focus({preventScroll:true})}
