@@ -1,8 +1,9 @@
 // The Odds API -> oran.json: listedeki maclar icin yurt disi sitelerin ortalama orani (site adi yazilmaz).
 // Kota: 7 lig x 2 bahis turu = calisma basina en cok 14 kredi, ayda ~434 (ucretsiz sinir 500).
 import {readFileSync as rd, writeFileSync, existsSync} from 'node:fs';
-const key = process.env.ODDS_API_KEY, api = process.env.ODDS_API_URL || 'https://api.the-odds-api.com', now = Date.now();
-if (!key) { console.log('ODDS_API_KEY tanimli degil, atlandi.'); process.exit(0); }
+const key = (process.env.ODDS_API_KEY || '').trim(), api = process.env.ODDS_API_URL || 'https://api.the-odds-api.com', now = Date.now();
+const elle = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+if (!key) { console.log('::' + (elle ? 'error' : 'warning') + '::Anahtar bulunamadi. Settings > Secrets and variables > Actions > Secrets altinda adi tam olarak ODDS_API_KEY olan bir Repository secret olmali.'); process.exit(elle ? 1 : 0); }
 const L = {pl:'soccer_epl', ll:'soccer_spain_la_liga', sa:'soccer_italy_serie_a', bl:'soccer_germany_bundesliga', sl:'soccer_turkey_super_league', cl:'soccer_uefa_champs_league', el:'soccer_uefa_europa_league'};
 // data.json'daki kisa ad = kaynaklarda gecebilecek ayirt edici yazimlar
 const ALT = Object.fromEntries(`Man City=manchester city|Man United=manchester united|Köln=koln,cologne|Mönchengladbach=monchengladbach,gladbach|Bayern Münih=bayern munich,bayern munchen|Milan=ac milan|Inter=inter milan,internazionale|Athletic Club=athletic bilbao,athletic club|Atlético Madrid=atletico madrid|Deportivo=la coruna|Celta=celta vigo|Real Betis=betis|Başakşehir=basaksehir|PSG=paris saint germain,paris sg|Marsilya=marseille|Slavia Prag=slavia praha,slavia prague|Sparta Prag=sparta praha,sparta prague|Levski Sofya=levski|Sporting=sporting lisbon,sporting cp,sporting clube|Union SG=saint gilloise|Rennes=rennes,rennais|Olympiakos=olympiakos,olympiacos|Viktoria Plzeň=plzen|NEC Nijmegen=nijmegen|Hapoel Be'er Sheva=beer sheva,be er sheva|Club Brugge=brugge|Bodø/Glimt=glimt|Gaziantep FK=gaziantep|Çorum FK=corum|Amedspor=amed|Dinamo Zagreb=zagreb|Lyon=lyon,lyonnais|Real Sociedad=sociedad|Racing Santander=santander|Rayo Vallecano=vallecano|Leverkusen=leverkusen|AEK=aek|Sabah=sabah|Ferencváros=ferencvaros`.split('|').map(x => { const [a, b] = x.split('='); return [a, b.split(',')]; }));
@@ -20,7 +21,7 @@ for (const l in L) {
   let ev;
   try {
     const r = await fetch(`${api}/v4/sports/${L[l]}/odds?regions=eu&markets=h2h,totals&oddsFormat=decimal&apiKey=${key}`);
-    if (!r.ok) { hata++; console.log(l, 'HTTP', r.status); continue; }
+    if (!r.ok) { hata++; console.log('::error::' + l + ' HTTP ' + r.status + (r.status === 401 ? ' - anahtar gecersiz veya kredi bitti' : r.status === 429 ? ' - cok sik istek' : '')); if (r.status === 401) break; continue; }
     ev = await r.json(); console.log(l, ev.length, 'mac, kalan kredi', r.headers.get('x-requests-remaining'));
   } catch (e) { hata++; console.log(l, 'baglanti hatasi'); continue; }
   for (const m of M) {
@@ -39,6 +40,6 @@ for (const l in L) {
   }
   await new Promise(r => setTimeout(r, 1500));
 }
-console.log(yeni, 'mac yenilendi');
+console.log('::notice::' + yeni + ' macin orani yenilendi');
 if (yeni) writeFileSync('oran.json', '{"o":{\n' + Object.entries(O).map(([k, v]) => JSON.stringify(k) + ':' + JSON.stringify(v)).join(',\n') + '\n}}\n');
-if (hata && !yeni) process.exit(1);
+if (!yeni && (hata || elle)) process.exit(1);
