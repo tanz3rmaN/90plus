@@ -416,6 +416,8 @@ A.forEach((a,i)=>B.forEach((b,j)=>{const q=a*b,d=s[0]+i-s[1]-j;p[d>0?0:d?2:1]+=q
 const t=p[0]+p[1]+p[2],none=Math.exp(-x-y);return{p:p.map(v=>v/t*100),x,y,none:none*100,nh:(1-none)*x/(x+y)*100,na:(1-none)*y/(x+y)*100,f:best[1]+'-'+best[2],lin:1-n/93,crd:n<=45?1-.35*n/45:.65*(90-n)/45}}
 const hm=t=>new Date(t).toLocaleTimeString('tr-TR',{timeZone:'Europe/Istanbul',hour:'2-digit',minute:'2-digit'});
 
+// ilk 11 satirinin acik/kapali hali ekran yenilenince korunur
+const XO=new Set();document.addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.xo;if(k)XO[e.target.open?'add':'delete'](k)},true);
 function liveCard(m){const v=vw(m),k=key(m),L=info(m),c=clock(m),red=L.r||[0,0],R=L.s&&!c.over?rest(m,L.s,c.n,red):null,p=R?R.p:m.p,a=(x,i,z)=>`data-e="${x}" data-side="${i}" data-z="${z}"`;
 const row=(n,x,i,v)=>`<span>${n}</span><button ${a(x,i,-1)} aria-label="${n} azalt">−</button><output>${v}</output><button ${a(x,i,1)} aria-label="${n} artır">+</button>`;
 const left=(v,g,f)=>v==null?null:f(v*g);
@@ -430,7 +432,7 @@ ${R?`<p class="nt">Maç öncesi: ${pc(m.p[0])} · ${pc(m.p[1])} · ${pc(m.p[2])}
 <div class="bt"><button class="wb" data-an="${esc(k)}">Maç Analizi</button><a class="wb gl" target="_blank" rel="noopener" href="https://www.google.com/search?hl=tr&amp;q=${encodeURIComponent((m.h+' '+m.a+' maç skoru').replace(/\u00ad/g,''))}">Google'da skoru aç</a>
 </div>
 <details${L.s?'':' open'}><summary>Skoru ve dakikayı elle gir</summary><div class="ed">${row(esc(m.h)+' gol','s',0,L.s?L.s[0]:'–')}${row(esc(m.a)+' gol','s',1,L.s?L.s[1]:'–')}${row('Dakika','n',0,c.ht?'Ara':c.n)}${row(esc(m.h)+' kırmızı','r',0,red[0])}${row(esc(m.a)+' kırmızı','r',1,red[1])}</div>${L.s?'':'<button class="wb" data-e="z">Skor şu an 0-0</button>'}</details>`}
-<p class="nt" role="status">${msg[k]?esc(msg[k])+' ':''}${L.s?`Skor ${hm(L.at)} itibarıyla (${L.src==='web'?'web araması, teyit edin':L.src==='veri'?'veri kaynağı':'elle girildi'}). `:''}${c.over?'':'Dakika, başlama saatinden kestirilir.'}</p></div></article>`}
+${(x=>x?`<details data-xo="${esc(k)}"${XO.has(k)?' open':''}><summary>İlk 11’ler</summary>${x}</details>`:'')(xiBox(m))}<p class="nt" role="status">${msg[k]?esc(msg[k])+' ':''}${L.s?`Skor ${hm(L.at)} itibarıyla (${L.src==='web'?'web araması, teyit edin':L.src==='veri'?'veri kaynağı':'elle girildi'}). `:''}${c.over?'':'Dakika, başlama saatinden kestirilir.'}</p></div></article>`}
 function liveView(){const f=m=>st.l==='all'||m.l===st.l,a=live().filter(f),nx=D.matches.filter(m=>f(m)&&new Date(m.t)>Date.now()).sort((x,y)=>new Date(x.t)-new Date(y.t))[0];
 const op=[...document.querySelectorAll('.lv')].map(e=>[e.dataset.key,e.querySelector('details')?.open]),ae=document.activeElement?.closest?.('.lv button'),fk=ae&&[ae.closest('.lv').dataset.key,[...ae.closest('.lv').querySelectorAll('button')].indexOf(ae)];
 const n=a.filter(m=>!clock(m).over).length;$('info').textContent=n?`${n} maç şu an oynanıyor`:'Şu an oynanan maç yok';
