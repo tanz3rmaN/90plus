@@ -1,0 +1,29 @@
+name: Oranlar
+# Her gece 23.40 (Turkiye) The Odds API'den oranlari alir, oran.json dosyasini yeniler.
+# Anahtar: Settings > Secrets and variables > Actions > ODDS_API_KEY. Anahtar yoksa hicbir sey yapmaz.
+on:
+  schedule:
+    - cron: '40 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: oranlar
+jobs:
+  oran:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Oranlari al
+        env:
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
+        run: node araclar/oran.mjs
+      - name: Kaydet
+        run: |
+          git add oran.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Oranları güncelle"
+          git pull --rebase origin main
+          git push origin HEAD:main

@@ -348,12 +348,12 @@ if(L.length){const V=L.map(c=>given(m,c)),f=m.p.indexOf(Math.max(...m.p));
 const S=st.rk===3?V.filter(x=>x.p.indexOf(Math.max(...x.p))!==f).sort((a,b)=>b.cs.p-a.cs.p):[];v=S[0]||V.sort((a,b)=>b.cs.z-a.cs.z)[0]}
 VC.set(m,v);return v}
 const ifLine=(m,F)=>m.cs?`<p class="if">${F?'Bu senaryoya göre maç öncesi oranlar:':'Bu senaryo gerçekleşirse:'}</p>`:'';
-// bahis siteleri: yalnizca Turkiye'de yasal olanlar; oranlar senaryo anahtariyla (1, X, 2, o2.5 ...) tutulur
-const BS={nesine:'Nesine',bilyoner:'Bilyoner',misli:'Misli',oley:'Oley',tuttur:'Tuttur'},odN=v=>typeof v==='number'&&v>1&&v<1000;
+// bahis siteleri: adiyla yalnizca Turkiye'de yasal olanlar, yurt disi siteler adsiz ortalama (ort, oran.json); oranlar senaryo anahtariyla (1, X, 2, o2.5 ...) tutulur
+const BS={nesine:'Nesine',bilyoner:'Bilyoner',misli:'Misli',oley:'Oley',tuttur:'Tuttur',ort:'Yurt dışı ort.'},odN=v=>typeof v==='number'&&v>1&&v<1000;
 const ods=m=>{const o=(m._||m).od;return o&&typeof o==='object'?Object.keys(BS).filter(s=>o[s]&&Object.values(o[s]).some(odN)).map(s=>[BS[s],o[s]]):[]};
 const odLine=(m,k)=>{const a=m?ods(m).filter(x=>odN(x[1][k])):[];return a.length?`<em>${a.map(x=>`${x[0]} ${two(x[1][k])}`).join(' · ')}</em>`:''};
 function odBox(m){const S=ods(m);if(!S.length)return'';const o=(m._||m).od,L=base(m).C.filter(c=>S.some(x=>odN(x[1][c.k])));if(!L.length)return'';
-return`<div class="scr"><table class="od"><thead><tr><th scope="col">Bahis</th><th scope="col">Bizim</th>${S.map(x=>`<th scope="col">${x[0]}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr><th scope="row">${esc(c.t)}</th><td>${pc(c.p)}</td>${S.map(x=>`<td><b>${odN(x[1][c.k])?two(x[1][c.k]):'–'}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nt">Oranlar ${day(o.t)} itibarıyla görülen değerlerdir, sitede değişmiş olabilir. Bilgi amaçlıdır, bahis önerisi değildir. 18 yaşından küçükler bahis oynayamaz.</p>`}
+return`<div class="scr"><table class="od"><thead><tr><th scope="col">Bahis</th><th scope="col">Bizim</th>${S.map(x=>`<th scope="col">${x[0]}</th>`).join('')}</tr></thead><tbody>${L.map(c=>`<tr><th scope="row">${esc(c.t)}</th><td>${pc(c.p)}</td>${S.map(x=>`<td><b>${odN(x[1][c.k])?two(x[1][c.k]):'–'}</b></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="nt">${o.t?`Oranlar ${day(o.t)} itibarıyla görülen değerlerdir, sitede değişmiş olabilir.`:''}${o.ort?` Yurt dışı ortalaması ${+o.ort.n||0} siteden, ${day(o.ort.t)}.`:''} Bilgi amaçlıdır, bahis önerisi değildir. 18 yaşından küçükler bahis oynayamaz.</p>`}
 const sList=(a,F,m)=>a.length?`<ul class="sn">${a.map(c=>`<li><span>${esc(c.t)}${odLine(m,c.k)}</span><b class="${yn(held(c,F,m))}">${(x=>x==null?'':`<small>${x?'Tuttu':'Tutmadı'}</small>`)(held(c,F,m))}${pc(c.p)}</b></li>`).join('')}</ul>`:'<p class="nt">Bu aralıkta senaryo yok.</p>';
 const sHead=()=>`${RK[st.rk][7]} <span style="white-space:nowrap">(${RK[st.rk][3]})</span>`;
 function risk(){const k=st.rk,x=RK[k];if(k===1)root.removeAttribute('data-risk');else root.setAttribute('data-risk',k);document.querySelector('meta[name=theme-color]')?.setAttribute('content',['#0b5a32',dark()?'#c8b56c':'#e2d294','#7d1730'][k-1]);$('rb').setAttribute('aria-label',`Risk modu: ${x[0]}, ${x[3]}. Sonraki: ${RK[k%3+1][0]}`);}
@@ -527,7 +527,9 @@ const pitch=()=>{w=0;const hb=H.getBoundingClientRect().bottom,l=L.getBoundingCl
 s.setProperty('--g',g+'px');s.setProperty('--t',t);s.setProperty('--cy',ly+t*(full/2-ly)+'px');s.setProperty('--r',25+t*(full*.44-25)+'px')};
 const ask=()=>{w=w||requestAnimationFrame(pitch)};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);const o=new ResizeObserver(ask);o.observe(E);o.observe(H)}
 theme();draw();
-fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{D=adjust(full(d));$('up').textContent='Veri tarihi: '+day(d.updated)+'.'+(d.kad?' Kadro bilgisi: '+day(d.kad)+'.':'');draw()}).catch(()=>{$('info').textContent='Veriler yüklenemedi. Bağlantınızı kontrol edip sayfayı yeniden açın.'});
+// oran.json yoksa veya bozuksa uygulama onsuz acilir
+const oran=fetch('oran.json').then(r=>r.ok?r.json():0).catch(()=>0);
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(async d=>{const q=(await oran)?.o||{};for(const m of d.matches){const v=q[m.l+'|'+m.h+'|'+m.a];if(v&&v.t<m.t)m.od={...m.od,ort:v}}D=adjust(full(d));$('up').textContent='Veri tarihi: '+day(d.updated)+'.'+(d.kad?' Kadro bilgisi: '+day(d.kad)+'.':'');draw()}).catch(()=>{$('info').textContent='Veriler yüklenemedi. Bağlantınızı kontrol edip sayfayı yeniden açın.'});
 }</script>
 <script>
 if('serviceWorker'in navigator&&location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});

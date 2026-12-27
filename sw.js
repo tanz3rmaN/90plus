@@ -1,4 +1,4 @@
-const C='doksan-1',F=['./','index.html','data.json','manifest.webmanifest','icon.svg','icon-192.png'];
+const C='doksan-2',F=['./','index.html','data.json','oran.json','manifest.webmanifest','icon.svg','icon-192.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // once ag, baglanti yoksa son kaydedilen
